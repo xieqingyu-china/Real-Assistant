@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>Real Assistant</title>
+  <link rel="icon" href="../brand/real-assistant.svg">
+  <link href="style.css" rel="stylesheet">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div id="orb-view" hidden>
+    <button class="avatar orb-avatar" id="orb" title="和小真聊聊" aria-label="打开与小真的快捷对话"></button>
+  </div>
+  <div id="app" hidden>
+    <header class="titlebar">
+      <button id="expand" class="icon-button" data-icon="panel-top" title="打开主窗口" aria-label="打开主窗口"></button>
+      <div class="brand"><div class="avatar small" aria-hidden="true"></div><span>Real Assistant</span></div>
+      <div class="title-controls">
+        <button class="icon-button" data-control="minimize" data-icon="minus" title="最小化" aria-label="最小化"></button>
+        <button class="icon-button" data-control="maximize" data-icon="square" title="最大化或还原" aria-label="最大化或还原"></button>
+        <button class="icon-button" data-control="hide" data-icon="x" title="关闭窗口" aria-label="关闭窗口"></button>
+      </div>
+    </header>
+    <div class="shell">
+      <aside>
+        <nav aria-label="导航">
+          <button data-page="chat" data-icon="messages-square">对话</button>
+          <button data-page="android" data-icon="smartphone">Android 设备</button>
+          <button data-page="models" data-icon="settings">模型设置</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button data-action="open-output" data-icon="folder-open">打开成果文件夹</button>
+          <button data-action="quit" data-icon="power">退出应用</button>
+        </div>
+      </aside>
+      <main>
+        <section class="page chat-page" data-view="chat" aria-label="对话">
+          <div class="section-head">
+            <span id="connection-chip" class="connection-chip"></span>
+            <button id="new" class="icon-button" title="新对话" aria-label="新对话" data-icon="plus"></button>
+          </div>
+          <div id="dialog" class="dialog">
+            <div id="welcome">
+              <div class="avatar hero-avatar" aria-hidden="true"></div>
+              <h1>你好，我是小真。</h1>
+              <div class="examples">
+                <button data-icon="monitor" data-prompt="帮我查看 Windows 插电时的自动熄屏时间。">查看电脑设置</button>
+                <button data-icon="smartphone" data-prompt="帮我打开已连接 Android 手机的显示设置。">打开手机设置</button>
+                <button data-icon="globe" data-prompt="查找 Windows 的官方截图方法，整理成简表并附上来源。">搜索并整理资料</button>
+                <button data-icon="file-spreadsheet" data-prompt="做一份简单的月度支出 Excel 模板，包含分类、金额和合计。">制作简单报表</button>
+              </div>
+            </div>
+            <div id="messages" aria-live="polite" aria-relevant="additions"></div>
+          </div>
+          <div class="compose-area">
+            <div id="notice" role="status"></div>
+            <form id="composer">
+              <textarea id="prompt" placeholder="告诉小真你想做什么" aria-label="给小真的任务" rows="2" maxlength="24000" required></textarea>
+              <button id="send" type="submit" class="send icon-button" data-icon="arrow-up" title="发送" aria-label="发送"></button>
+              <button id="stop" type="button" class="send icon-button" data-icon="square" title="停止" aria-label="停止" hidden></button>
+            </form>
+          </div>
+        </section>
+        <section class="page settings-page" data-view="models" hidden>
+          <div class="settings-heading"><h1>模型设置</h1></div>
+          <div class="setting-row provider-row">
+            <div><h2 id="provider-label">模型厂商</h2><p id="active-provider"></p></div>
+            <div class="provider-picker">
+              <button class="action picker-trigger" id="provider" aria-labelledby="provider-label provider-value" aria-controls="provider-popover" aria-expanded="false">
+                <img class="provider-logo" id="provider-logo" alt=""><span id="provider-value"></span>
+                <img class="icon" id="provider-chevron" alt="">
+              </button>
+              <div id="provider-popover" class="picker-panel" hidden>
+                <label class="picker-search" data-icon="search">
+                  <input id="provider-search" placeholder="搜索厂商" role="combobox" aria-label="搜索厂商" aria-controls="provider-options" aria-expanded="false" aria-autocomplete="list" autocomplete="off">
+                </label>
+                <div id="provider-options" class="picker-options" role="listbox" aria-labelledby="provider-label"></div>
+                <p class="picker-empty" id="provider-empty" hidden>没有匹配的厂商</p>
+              </div>
+            </div>
+          </div>
+          <div class="setting-row" id="chatgpt-account">
+            <div><h2>账号</h2><p id="account"></p></div>
+            <div class="row-actions">
+              <button id="login" class="action primary">登录 ChatGPT</button>
+              <button id="cancel" class="action" hidden>取消登录</button>
+              <button id="logout" class="action" hidden>退出账号</button>
+            </div>
+          </div>
+          <div class="setting-row" id="chatgpt-model">
+            <div><h2><label for="model">模型</label></h2><p>切换模型会开启新对话。</p></div>
+            <div class="row-actions"><select id="model"><option value="">自动选择</option></select><button class="icon-button bordered" data-action="connection" data-icon="refresh-cw" title="刷新模型列表" aria-label="刷新模型列表"></button></div>
+          </div>
+          <form id="api-form" hidden>
+            <div class="setting-row">
+              <h2><label for="base-url">Base URL</label></h2>
+              <input id="base-url" type="url" dir="ltr" placeholder="https://example.com/v1" required maxlength="2048" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="setting-row">
+              <h2><label for="protocol">接口协议</label></h2>
+              <select id="protocol"><option value="responses">Responses</option><option value="chat">Chat Completions</option></select>
+            </div>
+            <div class="setting-row">
+              <h2><label for="api-key">API Key</label></h2>
+              <div class="row-actions">
+                <input id="api-key" type="password" maxlength="4096" placeholder="输入厂商 API Key" autocomplete="off">
+                <label id="clear-key-label" hidden><input id="clear-key" type="checkbox"> 清除已保存的 Key</label>
+              </div>
+            </div>
+            <div class="setting-row">
+              <h2><label for="api-model">模型 ID</label></h2>
+              <div class="row-actions">
+                <input id="api-model" list="available-models" maxlength="256" placeholder="输入或选择模型 ID" required autocomplete="off" spellcheck="false">
+                <datalist id="available-models"></datalist>
+                <button class="icon-button bordered" id="get-models" type="button" data-icon="refresh-cw" title="获取模型列表" aria-label="获取模型列表"></button>
+              </div>
+            </div>
+            <div class="row-actions provider-actions">
+              <button id="test-provider" class="action" type="button">测试连接</button>
+              <button id="save-provider" class="action primary" type="submit">保存并使用</button>
+            </div>
+          </form>
+          <section class="model-details" aria-labelledby="details-heading">
+            <div class="model-details-heading">
+              <h2 id="details-heading">模型信息</h2>
+              <p id="details-status" role="status"></p>
+            </div>
+            <dl id="model-fields">
+              <div><dt>模型名称</dt><dd id="info-name"></dd></div>
+              <div><dt>模型 ID</dt><dd id="info-id"></dd></div>
+              <div><dt>上下文窗口</dt><dd id="info-context"></dd></div>
+              <div><dt>多模态输入</dt><dd id="info-multimodal"></dd></div>
+              <div><dt>输出类型</dt><dd id="info-output"></dd></div>
+              <div><dt>最大输入</dt><dd id="info-inputLimit"></dd></div>
+              <div><dt>最大输出</dt><dd id="info-outputLimit"></dd></div>
+              <div><dt>工具调用</dt><dd id="info-tools"></dd></div>
+            </dl>
+          </section>
+          <div class="setting-row">
+            <div><h2>执行权限</h2><p>使用当前 Windows 账号的权限执行任务。</p></div>
+            <span class="label">完全访问 · 默认开启</span>
+          </div>
+          <p id="models-status" class="feedback" role="status"></p>
+        </section>
+        <section class="page settings-page" data-view="android" hidden>
+          <div class="settings-heading"><h1>Android 设备</h1><button class="icon-button bordered" id="refresh-adb" data-icon="refresh-cw" title="检测设备" aria-label="检测设备"></button></div>
+          <div class="setting-row">
+            <div><h2>ADB</h2><p id="adb-status">正在检测</p></div>
+            <button class="action primary" id="install-adb" hidden>安装 ADB</button>
+          </div>
+          <div id="devices"></div>
+          <details>
+            <summary>如何连接手机</summary>
+            <ol>
+              <li>在手机设置中打开「开发者选项」和「USB 调试」。部分机型需要在「关于手机」中连续点按版本号来开启开发者选项。</li>
+              <li>用支持数据传输的 USB 线连接电脑，解锁手机，并在手机上允许 USB 调试。</li>
+              <li>点击右上角的检测按钮。Windows 未识别设备时，可能需要手机厂商提供的 USB 驱动。</li>
+            </ol>
+          </details>
+          <p id="adb-feedback" class="feedback" role="status"></p>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

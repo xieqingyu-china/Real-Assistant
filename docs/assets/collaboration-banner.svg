@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2048" height="640" viewBox="0 0 2048 640" role="img" aria-labelledby="title desc">
+<title id="title">谢清宇工作室 × Real Assistant</title><desc id="desc">白底正式风的项目合作图，展示工作室与 Real Assistant 标志。</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e9f0f5" stroke-width="1"/></pattern><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf7ff"/><stop offset="1" stop-color="#f8fbfd"/></linearGradient></defs>
+<rect width="2048" height="640" fill="#fff"/><rect width="2048" height="640" fill="url(#grid)"/><rect x="24" y="24" width="2000" height="592" rx="28" fill="url(#wash)" stroke="#d8e5ef" stroke-width="2"/>
+<path d="M0 510H2048" stroke="#dce8f1" stroke-width="2"/><text x="112" y="118" fill="#52708a" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="5">XIEQINGYUPROGRAMSTUDIO · PROJECT COLLABORATION</text>
+<image x="112" y="178" width="390" height="180" preserveAspectRatio="xMidYMid meet" href="xieqingyu-program-studio.svg" xlink:href="xieqingyu-program-studio.svg"/>
+<text x="1012" y="305" fill="#8aa7bd" font-family="Segoe UI,sans-serif" font-size="72" text-anchor="middle">×</text>
+<image x="1400" y="190" width="148" height="148" preserveAspectRatio="xMidYMid meet" href="real-assistant.png" xlink:href="real-assistant.png"/>
+<text x="1580" y="254" fill="#123e38" font-family="Segoe UI,sans-serif" font-size="52" font-weight="700">Real Assistant</text><text x="1582" y="306" fill="#52708a" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26">真智能助手 · Windows 桌面助理</text>
+<text x="112" y="415" fill="#173c5a" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="50" font-weight="700">让日常任务，从一句话开始</text><text x="114" y="465" fill="#607d95" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="25">模型可选 · 桌面常驻 · Windows 与 Android 设备协作</text>
+<text x="112" y="570" fill="#6f879a" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="20" letter-spacing="2">XIEQINGYU PROGRAM STUDIO</text><text x="1936" y="570" fill="#6f879a" font-family="Segoe UI,sans-serif" font-size="20" text-anchor="end">WINDOWS x64 · v0.3.2</text>
+</svg>
+

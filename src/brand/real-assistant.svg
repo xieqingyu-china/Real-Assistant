@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Real Assistant</title>
+  <circle cx="64" cy="64" r="61" fill="#123e38" stroke="#94c7ae" stroke-width="3"/>
+  <path fill="#e5ffdf" d="M31 37q0-8 9-8h36c17 0 29 12 29 28 0 12-7 22-18 26l13 18H80L65 84H54L32 99q-3 2-3-2V45q0-5 2-8Z"/>
+  <path fill="#154a40" d="M45 49a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Zm25 0a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/>
+</svg>

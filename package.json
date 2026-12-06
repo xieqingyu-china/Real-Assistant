@@ -1,0 +1,53 @@
+{
+  "name": "real-assistant",
+  "productName": "Real Assistant",
+  "version": "0.3.2",
+  "description": "A Windows desktop assistant powered by an independent Codex CLI.",
+  "author": "Real Assistant Contributors",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "icons": "node scripts/build-icons.cjs",
+    "start": "electron .",
+    "test": "node --test test/core.test.cjs",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@lobehub/icons-static-svg": "1.107.0",
+    "@openai/codex": "0.174.0",
+    "lucide-static": "1.87.0",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.realassistant.desktop",
+    "productName": "Real Assistant",
+    "asarUnpack": [
+      "node_modules/@openai/codex-win32-*/**"
+    ],
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/brand/real-assistant.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "installerIcon": "src/brand/real-assistant.ico",
+      "uninstallerIcon": "src/brand/real-assistant.ico",
+      "installerHeaderIcon": "src/brand/real-assistant.ico",
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    }
+  }
+}
