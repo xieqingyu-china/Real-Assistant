@@ -18,7 +18,7 @@ Real Assistant 是谢清宇工作室制作的 Windows 桌面应用。主窗口�
 
 ## 下载与安装
 
-最新 Windows x64 安装包见 [Releases](https://github.com/xieqingyu-china/Real-Assistant/releases/latest)。下载 `Real Assistant-Setup-0.3.2.exe` 后运行安装即可。当前安装包未进行代码签名，Windows 可能显示发布者未知提示。
+最新 Windows x64 安装包见 [Releases](https://github.com/xieqingyu-china/Real-Assistant/releases/latest)。下载 `Real.Assistant-Setup-0.3.2.exe` 后运行安装即可。当前安装包未进行代码签名，Windows 可能显示发布者未知提示。
 
 ## 快速开始
 
@@ -53,4 +53,5 @@ Electron、原生 HTML/CSS/JavaScript、Node.js、Codex CLI、ADB、electron-bui
 - [MIT 许可证](LICENSE)
 
 Real Assistant 名称与图标用于识别本项目；第三方服务名称、标志和依赖分别归其权利人所有。项目不代表这些服务提供商背书。
+
 
